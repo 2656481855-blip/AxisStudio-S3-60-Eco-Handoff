@@ -1,8 +1,8 @@
 # AxisStudio · 原机调试交接
 
-**[下载私有交接附件](https://github.com/2656481855-blip/AxisStudio-S3-60-Eco-Handoff/releases/tag/handoff-20261230)　·　[安装与验收顺序](HANDOFF.md)　·　[依赖命令](SETUP.md)　·　[附件 SHA-256](HANDOFF-SHA256SUMS.txt)**
+**[下载交接附件](https://github.com/2656481855-blip/AxisStudio-S3-60-Eco-Handoff/releases/tag/handoff-20261230)　·　[安装与验收顺序](HANDOFF.md)　·　[依赖命令](SETUP.md)　·　[附件 SHA-256](HANDOFF-SHA256SUMS.txt)**
 
-当前源码基线为 `484dfb446449fcf6f080279c6c7e34ea49b3553e`。此仓库保留原代码历史，私有附件含现场素材及标定，勿公开转发。所有日期按原机文件记录。接手人需先获得本仓库访问权限。
+当前源码基线为 `484dfb446449fcf6f080279c6c7e34ea49b3553e`。本仓库公开可读，克隆源码和下载附件无需登录。附件包含原工位的标定及现场素材，日期按原机文件记录。项目暂未添加统一开源许可证，第三方组件和资料保留各自的许可条件。
 
 ## 先拿这两份附件
 
@@ -18,12 +18,17 @@ D:\Robot\
         SpeedJog\
 ~~~
 
-也可使用已登录且有本仓库权限的 GitHub CLI，在空目录执行以下 PowerShell 命令。
+在空目录中运行以下 PowerShell 命令即可匿名下载。完整附件列表见下文。
 
 ~~~powershell
-$repo = '2656481855-blip/AxisStudio-S3-60-Eco-Handoff'
-gh repo clone $repo AxisStudio-S3-60-Eco
-gh release download handoff-20261230 --repo $repo --pattern 'AxisStudio.station.zip' --pattern 'AxisStudio-weights.zip'
+$ErrorActionPreference = 'Stop'
+$repo = 'https://github.com/2656481855-blip/AxisStudio-S3-60-Eco-Handoff'
+git clone "$repo.git" AxisStudio-S3-60-Eco
+if ($LASTEXITCODE) { throw '克隆失败' }
+foreach ($name in 'AxisStudio.station.zip','AxisStudio-weights.zip') {
+    curl.exe -fL --retry 3 -o "$name" "$repo/releases/download/handoff-20261230/$name"
+    if ($LASTEXITCODE) { throw "下载失败 $name" }
+}
 Set-Location AxisStudio-S3-60-Eco
 ~~~
 
@@ -61,7 +66,7 @@ Set-Location AxisStudio-S3-60-Eco
 
 如要完整浏览历史材料，将六个 Archive- 开头的附件解压到同一个空文件夹，再打开 00_项目导航.html。建议将额外实验资料和机械资料分别解压到独立目录。文件名带有 slice 的拓竹文件以及旧版本二进制只供核对，勿直接下发。
 
-校验方法如下。在私有仓库根目录运行，按需修改附件目录。
+校验方法如下。在本仓库根目录运行，按需修改附件目录。
 
 ~~~powershell
 $downloads = '..'

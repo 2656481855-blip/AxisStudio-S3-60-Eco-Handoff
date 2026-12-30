@@ -8,9 +8,9 @@
 
 | 内容 | 从哪里取得 | 用途与边界 |
 | --- | --- | --- |
-| 工作台与源码 | 本私有仓库或交接目录中的 Git bundle | Windows 网页和视觉服务、WSL 规划入口、控制器源码、模型、测试。默认不带工位文件 |
+| 工作台与源码 | 本仓库或交接目录中的 Git bundle | Windows 网页和视觉服务、WSL 规划入口、控制器源码、模型、测试。默认不带工位文件 |
 | 三份模型权重 | [公开 Release](https://github.com/2656481855-blip/AxisStudio-S3-60-Eco/releases/tag/v1.0.0-curobo) 或本地 AxisStudio-weights.zip | 二选一，均用 [weights.json](weights.json) 校验 |
-| AxisStudio.station.zip | 旧机私下拷贝 | 当前 TCP、相机库及样本、关节补偿清单与三个 WSL 本地校验和规划程序。内含工位照片，限私有交接，勿公开 |
+| AxisStudio.station.zip | [下载工位包](https://github.com/2656481855-blip/AxisStudio-S3-60-Eco-Handoff/releases/download/handoff-20261230/AxisStudio.station.zip) | 当前 TCP、相机库及样本、关节补偿清单与三个 WSL 本地校验和规划程序。内含现场照片，使用前核对设备及数据授权 |
 | 点位与程序 | 旧机网页“程序编排 → 导出” | 将 S3-60-Eco-示教程序.json 私下拷到新机，在同页“导入”。导入前备份目标浏览器已有工程 |
 | 其他工具、TCP 标定草稿 | 旧机原浏览器，见下文 | 工具库、标定草稿均存浏览器。当前生效的 TCP 在迁移包内，可与浏览器库分开恢复 |
 | SSH 身份 | 新机按工位管理要求配置 | 不复制旧机私钥、浏览器用户目录、AskPass.exe 或 credential.bin。工控机地址和主机指纹由现场管理员确认 |
@@ -112,7 +112,7 @@ WSL 用户名默认经 id -un 读取。识别失败可在启动前在 PowerShell
 
 ## 四、恢复与本地验收
 
-把私下交接的 AxisStudio.station.zip 放到仓库的上一层，先对照旧机独立记录的 SHA256。恢复会写入新检出的 SpeedJog/bin 和 SpeedJog/run，两目录已存在时脚本退出。不要删除已有工位，用新目录重做。只对可信来源的包执行恢复，其中含 Linux 可执行文件。
+把下载的 AxisStudio.station.zip 放到仓库的上一层，先对照旧机独立记录的 SHA256。恢复会写入新检出的 SpeedJog/bin 和 SpeedJog/run，两目录已存在时脚本退出。不要删除已有工位，用新目录重做。只对可信来源的包执行恢复，其中含 Linux 可执行文件。
 
 ~~~powershell
 $py = (Resolve-Path .\.venv-check\Scripts\python.exe).Path
