@@ -1,4 +1,83 @@
-# AxisStudio · ESTUN S3-60 Eco
+# AxisStudio · 原机调试交接
+
+**[下载私有交接附件](https://github.com/2656481855-blip/AxisStudio-S3-60-Eco-Handoff/releases/tag/handoff-20261230)　·　[安装与验收顺序](HANDOFF.md)　·　[依赖命令](SETUP.md)　·　[附件 SHA-256](HANDOFF-SHA256SUMS.txt)**
+
+当前源码基线为 `484dfb446449fcf6f080279c6c7e34ea49b3553e`。此仓库保留原代码历史，私有附件含现场素材及标定，勿公开转发。所有日期按原机文件记录。接手人需先获得本仓库访问权限。
+
+## 先拿这两份附件
+
+在新电脑的工作目录下载 **AxisStudio.station.zip** 和 **AxisStudio-weights.zip**。把本仓库克隆在同一目录中，目录结构如下。
+
+~~~text
+D:\Robot\
+    AxisStudio.station.zip
+    AxisStudio-weights.zip
+    AxisStudio-S3-60-Eco\
+        HANDOFF.md
+        SETUP.md
+        SpeedJog\
+~~~
+
+也可使用已登录且有本仓库权限的 GitHub CLI，在空目录执行以下 PowerShell 命令。
+
+~~~powershell
+$repo = '2656481855-blip/AxisStudio-S3-60-Eco-Handoff'
+gh repo clone $repo AxisStudio-S3-60-Eco
+gh release download handoff-20261230 --repo $repo --pattern 'AxisStudio.station.zip' --pattern 'AxisStudio-weights.zip'
+Set-Location AxisStudio-S3-60-Eco
+~~~
+
+从 [HANDOFF.md](HANDOFF.md) 第二节的 `wsl.exe -l -v` 开始，跳过重复克隆。校验下载的附件后，先离线检查，再按手册安装 Windows 与 WSL 环境，恢复工位，最后只读核对原工控机。不要将 12 月 28 日的历史代码、标定或二进制覆盖当前版本。没有现场确认前，请勿上电、操作夹爪、执行轨迹或一键补拍。
+
+## 交接时的真实状态
+
+| 项目 | 记录 |
+| --- | --- |
+| 现场工具 | 夹爪5  12/29，法兰系 XYZ 为 −8.378、13.803、231.535 mm。工位快照中未单独设置最大开口，兼容值 46 mm。接手后先核对实际净距和 TCP |
+| 开合 | 本次重装后已在网页后端反向映射，操作意图与 IPC 命令相反。不要再在前端或 IPC 端二次调换。改装后还需现场验证 |
+| 标定 | 相机12/29，30 组样本，记录的拟合 RMS 约 1.90 mm。该值不能用作实际抓取精度。已编译的关节补偿须与本地程序及远端版本配套 |
+| 当前软件 | GraspNet 和 HGGD 共用所应用工具的最大净开口。支持单、双、三视角、配准、掩膜合并、候选与轨迹预览。多视角换位单独约束关节转动，手动模式不继承此约束 |
+| 验证范围 | 干净源码副本通过 144 项 Python 离线检查及视觉、TCP 界面检查。已演练 242 个工位文件恢复。五个程序重新构建与旧机本地版本哈希相同。没有在新电脑或实机上验证 |
+| 待核实 | 实物夹爪相对预览有过 XY 偏差。先检查 TCP、夹爪对称性及标定，再用同一目标比较单视角和配准结果。旧版独立 test_grasp_worker 中仍有 13 项历史 TCP/模型不匹配，不属于当前双模型的回归入口 |
+| 另行交接 | 不含 SSH 密钥、密码、操作系统、虚拟环境和浏览器用户目录。浏览器内其他工具、TCP 草稿、点位及程序按 HANDOFF 第一节导出。工控机实时状态和远端程序哈希在现场重新读取 |
+
+## 附件目录
+
+| 附件 | 用途 |
+| --- | --- |
+| AxisStudio.station.zip | 当前生效 TCP、相机库及标定图、关节补偿清单、三个配套程序。用 station_transfer.py 恢复 |
+| AxisStudio-weights.zip | SAM 2.1 Small、GraspNet、HGGD 三套权重，解压到仓库根目录 |
+| AxisStudio.bundle | 可替代联网克隆，含截至 484dfb4 的完整 main 历史 |
+| Station-support.zip | 旧机本地控制器和启动读取程序备份、通信脚本、标定分析及离线复盘文件，仅供比对。此包不要解压进运行目录 |
+| C50-extra.zip | 补充 A3 换挡座、A05 与 C04 套筒、拓竹排版和受力分析文件。切片前核对材料与机型 |
+| Multiview-current.zip | 原机当前保存的完整多视角实验组，与旧归档部分重复。实验回放用每组自己的标定 |
+| Captures-extra.zip | 旧归档之后新增或大小变化的单次采集，按相对路径与原始帧包对照 |
+| Archive-docs-CAD.zip | 12 月 28 日项目导航、开题文档、装配体、零件、采购清单、试制说明及归档索引 |
+| Archive-source.zip | 12 月 28 日源码与部署参考，当前版本以本仓库为准 |
+| Archive-models.zip | 旧归档的模型文件，恢复历史导航时用，无需和当前权重重复安装 |
+| Archive-experiments.zip | 旧标定、标定板、离线验证和多视角拍摄组 |
+| Archive-single.zip | 旧归档内的“历史单次采集.zip”，需再解压一层查看 RGB、深度和掩膜 |
+| Archive-media.zip | 展示视频、现场照片和界面配图 |
+
+如要完整浏览历史材料，将六个 Archive- 开头的附件解压到同一个空文件夹，再打开 00_项目导航.html。建议将额外实验资料和机械资料分别解压到独立目录。文件名带有 slice 的拓竹文件以及旧版本二进制只供核对，勿直接下发。
+
+校验方法如下。在私有仓库根目录运行，按需修改附件目录。
+
+~~~powershell
+$downloads = '..'
+Get-Content .\HANDOFF-SHA256SUMS.txt | ForEach-Object {
+    $hash, $name = $_ -split '  ', 2
+    $f = Join-Path $downloads $name
+    if (Test-Path -LiteralPath $f) {
+        if ((Get-FileHash -LiteralPath $f).Hash -ne $hash) { throw "校验失败 $name" }
+        Write-Output "OK $name"
+    }
+}
+~~~
+
+---
+
+## 工程说明
 
 **更换上位机请先读 [换机交接指南](HANDOFF.md)**。同一台工控机继续使用时，需迁移旧机的关节补偿、规划程序、相机库与当前工具。仅克隆仓库无法恢复工位状态。
 
@@ -16,7 +95,7 @@
 
 ## 先做离线检查
 
-在 Windows PowerShell 执行。公开仓库可匿名克隆。下面的测试使用本地样例，不启动相机或控制器。
+在 Windows PowerShell 执行。下面的命令从公开源码仓库匿名克隆。下面的测试使用本地样例，不启动相机或控制器。
 
 ```powershell
 git clone https://github.com/2656481855-blip/AxisStudio-S3-60-Eco.git

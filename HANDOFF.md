@@ -8,9 +8,9 @@
 
 | 内容 | 从哪里取得 | 用途与边界 |
 | --- | --- | --- |
-| 工作台与源码 | 本仓库或交接目录中的 Git bundle | Windows 网页和视觉服务、WSL 规划入口、控制器源码、模型、测试。默认不带工位文件 |
+| 工作台与源码 | 本私有仓库或交接目录中的 Git bundle | Windows 网页和视觉服务、WSL 规划入口、控制器源码、模型、测试。默认不带工位文件 |
 | 三份模型权重 | [公开 Release](https://github.com/2656481855-blip/AxisStudio-S3-60-Eco/releases/tag/v1.0.0-curobo) 或本地 AxisStudio-weights.zip | 二选一，均用 [weights.json](weights.json) 校验 |
-| AxisStudio.station.zip | 旧机私下拷贝 | 当前 TCP、相机库及样本、关节补偿清单与三个 WSL 本地校验和规划程序。内含工位照片，勿传 GitHub |
+| AxisStudio.station.zip | 旧机私下拷贝 | 当前 TCP、相机库及样本、关节补偿清单与三个 WSL 本地校验和规划程序。内含工位照片，限私有交接，勿公开 |
 | 点位与程序 | 旧机网页“程序编排 → 导出” | 将 S3-60-Eco-示教程序.json 私下拷到新机，在同页“导入”。导入前备份目标浏览器已有工程 |
 | 其他工具、TCP 标定草稿 | 旧机原浏览器，见下文 | 工具库、标定草稿均存浏览器。当前生效的 TCP 在迁移包内，可与浏览器库分开恢复 |
 | SSH 身份 | 新机按工位管理要求配置 | 不复制旧机私钥、浏览器用户目录、AskPass.exe 或 credential.bin。工控机地址和主机指纹由现场管理员确认 |
@@ -48,7 +48,7 @@ Get-FileHash ..\AxisStudio.station.zip -Algorithm SHA256
 建议使用本地 NTFS 短路径，例如 D:\Robot。安装 Git、Python 3.11（带 py 启动器）、Node.js、Windows OpenSSH 客户端和 WSL 2。用 GPU 推理时准备支持 WSL 的 NVIDIA 驱动。发行版名称需为 Ubuntu-24.04。下文 PowerShell 命令都从仓库根目录运行，另有说明的除外。
 
 ~~~powershell
-git clone https://github.com/2656481855-blip/AxisStudio-S3-60-Eco.git
+git clone https://github.com/2656481855-blip/AxisStudio-S3-60-Eco-Handoff.git AxisStudio-S3-60-Eco
 Set-Location AxisStudio-S3-60-Eco
 git rev-parse HEAD
 wsl.exe -l -v
